@@ -15,8 +15,9 @@ Clone it and pass the folder that contains the CSV files to each script.
 | `run_analysis.py` | Tables 3–6, Figures 1–6, and the statistics quoted in the text (`results.json`) | `python3 run_analysis.py <csv_dir> <out_dir>` |
 | `descriptives.py` | Table 2 (descriptive statistics for the estimation samples) | `python3 descriptives.py <csv_dir>` |
 | `robustness.py` | Section 5.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
+| `stationarity.py` | Section 5.8: augmented Dickey–Fuller tests and the change-in-inflation check | `python3 stationarity.py <csv_dir>` |
 
-`descriptives.py` and `robustness.py` reuse the data preparation in `run_analysis.py`, so keep the three files in the same folder.
+`descriptives.py`, `robustness.py` and `stationarity.py` reuse the data preparation in `run_analysis.py`, so keep the four files in the same folder.
 
 ## Methods
 
