@@ -20,8 +20,10 @@ def te_series(fn):
     d["date"] = pd.to_datetime(d["DateTime"]).dt.to_period("M")
     return d.set_index("date")["Value"].astype(float).sort_index()
 
-def ols(y, X, hac_lags=None, cluster=None):
-    """OLS with classical, Newey-West (HAC) or cluster-robust SEs. X includes constant."""
+def ols(y, X, hac_lags=None, cluster=None, t_index=None):
+    """OLS with classical, Newey-West (HAC) or cluster-robust SEs. X includes constant.
+    For HAC, t_index (monthly periods) makes the lag-l cross products pair only observations
+    exactly l months apart, so excluded months (e.g. the pandemic window) are not treated as adjacent."""
     y = np.asarray(y, float); X = np.asarray(X, float)
     n, k = X.shape
     XtX_inv = np.linalg.inv(X.T @ X)
@@ -29,9 +31,16 @@ def ols(y, X, hac_lags=None, cluster=None):
     e = y - X @ b
     if hac_lags is not None:
         S = (X * e[:, None]).T @ (X * e[:, None])
+        u = X * e[:, None]
+        if t_index is not None:
+            m = np.array([p.ordinal for p in t_index]); pos = {v: i for i, v in enumerate(m)}
         for l in range(1, hac_lags + 1):
-            w = 1 - l / (hac_lags + 1)
-            G = (X[l:] * e[l:, None]).T @ (X[:-l] * e[:-l, None])
+            w = 1 - l / (hac_lags + 1)  # Bartlett kernel
+            if t_index is None:
+                G = u[l:].T @ u[:-l]
+            else:
+                pairs = [(i, pos[v - l]) for i, v in enumerate(m) if (v - l) in pos]
+                G = sum((np.outer(u[i], u[j]) for i, j in pairs), np.zeros((k, k)))
             S += w * (G + G.T)
         V = XtX_inv @ S @ XtX_inv
     elif cluster is not None:
@@ -128,11 +137,17 @@ for cname, arr, cpi in [("United States", us_arr, us_cpi), ("Argentina", ar_arr,
     df = df[~((df.index >= pd.Period("2023-01", "M")) & (df.index <= pd.Period("2023-12", "M")))]
     for spec, xs in [("contemporaneous", ["pi"]), ("12-month lag", ["pi_l12"])]:
         X = np.column_stack([np.ones(len(df))] + [df[x] for x in xs])
-        o = ols(df["ga"], X, hac_lags=12)
+        o = ols(df["ga"], X, hac_lags=12, t_index=df.index)
         r = stats.pearsonr(df[xs[0]], df["ga"])
         tests.append(dict(country=cname, spec=spec, start=str(df.index.min()), end=str(df.index.max()),
                           n=o["n"], slope=o["b"][1], se=o["se"][1], p=o["p"][1], r=r.statistic, r2=o["r2"]))
 R["inflation_tests"] = tests
+# Argentina same-month model on every month with same-month data (no 12-month-lag restriction), for the Table 4 note
+_d = pd.concat({"ga": yoy(ar_arr), "pi": yoy(ar_cpi)}, axis=1)
+_d = drop_covid(_d).dropna()
+_d = _d[~((_d.index >= pd.Period("2023-01", "M")) & (_d.index <= pd.Period("2023-12", "M")))]
+_o = ols(_d["ga"], np.column_stack([np.ones(len(_d)), _d["pi"]]), hac_lags=12, t_index=_d.index)
+R["argentina_same_month_all_months"] = dict(n=_o["n"], slope=_o["b"][1], se=_o["se"][1], p=_o["p"][1])
 
 # Levels-on-levels illustration of spurious correlation (US 2024-2025 monthly, the paper's window)
 w = pd.concat({"a": us_arr, "c": us_cpi}, axis=1).dropna()

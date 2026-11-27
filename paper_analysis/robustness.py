@@ -16,7 +16,7 @@ for cname, arr, cpi in [("United States", us_arr, us_cpi), ("Argentina", ar_arr,
     df=pd.concat({"ga":ga,"pi":pi,"pi_l12":pi.shift(12,freq="M").reindex(pi.index)},axis=1)
     df=drop_covid(df).dropna()
     for x in ['pi','pi_l12']:
-        o=ols(df.ga,np.column_stack([np.ones(len(df)),df[x]]),hac_lags=12)
+        o=ols(df.ga,np.column_stack([np.ones(len(df)),df[x]]),hac_lags=12,t_index=df.index)
         print(cname,x,len(df),round(o['b'][1],3),round(o['se'][1],3),round(o['p'][1],3))
 # (2) panels: leave-one-out and wild cluster bootstrap (Webb weights) for two-way FE
 def prep(df,xvar,C,logx):
