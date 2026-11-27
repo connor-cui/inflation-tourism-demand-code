@@ -5,7 +5,7 @@ These scripts reproduce every statistic, table and figure in the paper by Connor
 ## Data
 
 The CSV files are in the companion repository
-[TSA_Data_Science_Analytics_25-26_CSV_Data_Files](https://github.com/connor-cui/TSA_Data_Science_Analytics_25-26_CSV_Data_Files).
+[inflation-tourism-demand-data](https://github.com/connor-cui/inflation-tourism-demand-data).
 Clone it and pass the folder that contains the CSV files to each script.
 
 ## Scripts
