@@ -1,0 +1,31 @@
+# Paper analysis: The Effects of Inflation and Other Macroeconomic Factors on International Tourism Demand
+
+These scripts reproduce every statistic, table and figure in the paper by Connor Cui. The notebooks in the repository root are the original exploratory analyses.
+
+## Data
+
+The CSV files are in the companion repository
+[TSA_Data_Science_Analytics_25-26_CSV_Data_Files](https://github.com/connor-cui/TSA_Data_Science_Analytics_25-26_CSV_Data_Files).
+Clone it and pass the folder that contains the CSV files to each script.
+
+## Scripts
+
+| Script | Reproduces | Usage |
+|---|---|---|
+| `run_analysis.py` | Tables 3–6, Figures 1–6, and the statistics quoted in the text (`results.json`) | `python3 run_analysis.py <csv_dir> <out_dir>` |
+| `descriptives.py` | Table 2 (descriptive statistics for the estimation samples) | `python3 descriptives.py <csv_dir>` |
+| `robustness.py` | Section 5.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
+
+`descriptives.py` and `robustness.py` reuse the data preparation in `run_analysis.py`, so keep the three files in the same folder.
+
+## Methods
+
+- **Monthly regressions:** year-over-year arrival growth on year-over-year CPI inflation, same month and with a 12-month lag. Standard errors are Newey–West (Bartlett kernel, 12 lags). March 2020 to December 2023 is excluded.
+- **Annual panels:** six countries for unemployment and seven for real disposable income. The models use country fixed effects, or country and year fixed effects, with standard errors clustered by country and *t*(*G* − 1) p values. 2020 and 2021 are excluded.
+- **India correction:** the December 2023 India arrivals value (101,914) is corrected to 1,019,140 inside `run_analysis.py`.
+- **Bootstrap:** the wild cluster bootstrap uses Webb six-point weights with a fixed random seed (42).
+- **Significance stars:** \* *p* < .05, \*\* *p* < .01, \*\*\* *p* < .001.
+
+## Requirements
+
+Tested with Python 3.13, NumPy 2.5, pandas 3.0, SciPy 1.18 and Matplotlib 3.11. No other packages are needed.
