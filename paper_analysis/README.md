@@ -12,12 +12,13 @@ Clone it and pass the folder that contains the CSV files to each script.
 
 | Script | Reproduces | Usage |
 |---|---|---|
-| `run_analysis.py` | Tables 3–6, Figures 1–6, and the statistics quoted in the text (`results.json`) | `python3 run_analysis.py <csv_dir> <out_dir>` |
+| `run_analysis.py` | Tables 3, 4, 6 and 7, Figures 1–6, and the statistics quoted in the text (`results.json`) | `python3 run_analysis.py <csv_dir> <out_dir>` |
 | `descriptives.py` | Table 2 (descriptive statistics for the estimation samples) | `python3 descriptives.py <csv_dir>` |
 | `robustness.py` | Section 5.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
+| `exchange_rate.py` | Table 5 (arrival growth on inflation and the BIS real effective exchange rate) | `python3 exchange_rate.py <csv_dir>` |
 | `stationarity.py` | Section 5.8: augmented Dickey–Fuller tests and the change-in-inflation check | `python3 stationarity.py <csv_dir>` |
 
-`descriptives.py`, `robustness.py` and `stationarity.py` reuse the data preparation in `run_analysis.py`, so keep the four files in the same folder.
+`descriptives.py`, `exchange_rate.py`, `robustness.py` and `stationarity.py` reuse the data preparation in `run_analysis.py`, so keep the five files in the same folder.
 
 ## Methods
 
