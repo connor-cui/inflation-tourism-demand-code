@@ -17,6 +17,7 @@ Clone it and pass the folder that contains the CSV files to each script.
 | `robustness.py` | Section 5.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
 | `exchange_rate.py` | Table 5 (arrival growth on inflation and the BIS real effective exchange rate) | `python3 exchange_rate.py <csv_dir>` |
 | `stationarity.py` | Section 5.8: augmented Dickey–Fuller tests and the change-in-inflation check | `python3 stationarity.py <csv_dir>` |
+| `panel_extensions.py` | Table 8: pooled panels with trips per resident and in first differences (standalone; needs `World_Bank_Population.csv`) | `python3 panel_extensions.py <csv_dir>` |
 
 `descriptives.py`, `exchange_rate.py`, `robustness.py` and `stationarity.py` reuse the data preparation in `run_analysis.py`, so keep the five files in the same folder.
 
