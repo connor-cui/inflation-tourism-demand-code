@@ -33,3 +33,12 @@ Clone it and pass the folder that contains the CSV files to each script.
 ## Requirements
 
 Tested with Python 3.13, NumPy 2.5, pandas 3.0, SciPy 1.18 and Matplotlib 3.11. No other packages are needed.
+
+## joint_unemployment_income.py
+Section 4.8: unemployment and real disposable income entered jointly for the 29 countries with both series
+(country FE, two-way FE, first differences; CR1 clustered SEs, t(G-1) p values), and 95% confidence intervals
+with tests of elasticity = 1 for the Table 8 income estimates. Run: `python joint_unemployment_income.py <data_dir>`.
+
+## ../verification/independent_check.py
+Independent re-implementation of Table 8 Panel B and Table 9 (explicit-dummy LSDV, hand-written CR1,
+Newey-West on a zero-filled calendar, separate country matching), used to audit the published numbers.
