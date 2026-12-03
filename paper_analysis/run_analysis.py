@@ -70,8 +70,8 @@ ar_cpi = te_series("Argentina_Monthly_CPI.csv")
 ar_arr = te_series("Argentina_Monthly_Inbound_Tourists.csv")
 in_arr = te_series("India_Monthly_Inbound_Tourists.csv")
 # Data-quality fix: Dec 2023 is recorded as 101,914, an order of magnitude below adjacent months
-# (Nov 2023 948,631; Dec 2024 1,060,621). Treated as a dropped digit and set to 1,019,140.
-in_arr.loc[pd.Period("2023-12", "M")] = 1019140.0
+# (Nov 2023 948,631; Dec 2024 1,060,621). The Ministry of Tourism reports 1,101,914 for that month (Monthly Tourism Statistics, December 2024).
+in_arr.loc[pd.Period("2023-12", "M")] = 1101914.0
 
 h = pd.read_csv(f"{SRC}/US_Monthly_Hotel_Price_Index.csv")
 hotel = pd.Series(h.iloc[:, 1].astype(float).values,

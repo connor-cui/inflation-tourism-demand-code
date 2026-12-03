@@ -21,7 +21,7 @@ def te(fn):
     return s
 us_cpi=te('US_Monthly_CPI.csv'); us_arr=te('US_Monthly_Inbound_Tourists.csv')
 ar_cpi=te('Argentina_Monthly_CPI.csv'); ar_arr=te('Argentina_Monthly_Inbound_Tourists.csv')
-in_arr=te('India_Monthly_Inbound_Tourists.csv'); in_arr[(2023,12)]=1019140.0
+in_arr=te('India_Monthly_Inbound_Tourists.csv'); in_arr[(2023,12)]=1101914.0
 rows=list(csv.reader(open(D+'India_Monthly_CPI.csv',encoding='latin1'))); hdr=rows[0]
 in_cpi={}
 for r in rows[1:]:

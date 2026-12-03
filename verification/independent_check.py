@@ -90,7 +90,7 @@ eer = pd.read_csv(D + 'BIS_Real_Broad_Effective_Exchange_Rates.csv'); eer.index 
 ic = pd.read_csv(D + 'India_Monthly_CPI.csv', encoding='latin1')
 row = ic[ic.apply(lambda r: 'All Items' in r.values and 'Monthly' in r.values and any('2010=100' in str(v) and 'Index' in str(v) for v in r.values), axis=1)].iloc[0]
 in_cpi = pd.Series({pd.Period(h[:4] + '-' + h[6:], 'M'): float(v) for h, v in row.items() if '-M' in str(h) and pd.notna(v)})
-ina = te('India_Monthly_Inbound_Tourists.csv'); ina[pd.Period('2023-12', 'M')] = 1019140.0
+ina = te('India_Monthly_Inbound_Tourists.csv'); ina[pd.Period('2023-12', 'M')] = 1101914.0
 def nw(y, X, idx, L=12):
     b = np.linalg.lstsq(X, y, rcond=None)[0]; e = y - X @ b
     full = pd.period_range(idx.min(), idx.max(), freq='M')

@@ -26,7 +26,7 @@ Clone it and pass the folder that contains the CSV files to each script.
 
 - **Monthly regressions:** year-over-year arrival growth on year-over-year CPI inflation, same month and with a 12-month lag. Standard errors are Newey–West (Bartlett kernel, 12 lags), with lagged cross-products formed only between months exactly the lag length apart, so months on either side of the excluded window are not treated as adjacent. March 2020 to December 2023 is excluded.
 - **Annual panels:** six countries for unemployment and seven for real disposable income. The models use country fixed effects, or country and year fixed effects, with standard errors clustered by country and *t*(*G* − 1) p values. 2020 and 2021 are excluded.
-- **India correction:** the December 2023 India arrivals value (101,914) is corrected to 1,019,140 inside `run_analysis.py`.
+- **India correction:** the December 2023 India arrivals value (101,914) is corrected to 1,101,914, the value the Ministry of Tourism reports for that month (Monthly Tourism Statistics, December 2024), inside every script that uses it.
 - **Bootstrap:** the wild cluster bootstrap uses Webb six-point weights with a fixed random seed (42).
 - **Significance stars:** \* *p* < .05, \*\* *p* < .01, \*\*\* *p* < .001.
 
