@@ -70,8 +70,8 @@ ar_cpi = te_series("Argentina_Monthly_CPI.csv")
 ar_arr = te_series("Argentina_Monthly_Inbound_Tourists.csv")
 in_arr = te_series("India_Monthly_Inbound_Tourists.csv")
 # Data-quality fix: Dec 2023 is recorded as 101,914, an order of magnitude below adjacent months
-# (Nov 2023 948,631; Dec 2024 1,060,621). Treated as a dropped digit and set to 1,019,140.
-in_arr.loc[pd.Period("2023-12", "M")] = 1019140.0
+# (Nov 2023 948,631; Dec 2024 1,060,621). The Ministry of Tourism reports 1,101,914 for that month (Monthly Tourism Statistics, December 2024).
+in_arr.loc[pd.Period("2023-12", "M")] = 1101914.0
 
 h = pd.read_csv(f"{SRC}/US_Monthly_Hotel_Price_Index.csv")
 hotel = pd.Series(h.iloc[:, 1].astype(float).values,
@@ -105,8 +105,9 @@ us24m = us_arr[(us_arr.index.year == 2024) & us_arr.index.month.isin(m25)].mean(
 us25m = us_arr[us_arr.index.year == 2025].mean()
 desc["US matched months"] = dict(months=list(map(int, m25)), mean2024=us24m, mean2025=us25m,
                                  pct=(us25m / us24m - 1) * 100)
+# Table 3 compares July-August with the other months available in both years (2025 data end in November)
 for y in [2024, 2025]:
-    s = us_arr[us_arr.index.year == y]
+    s = us_arr[(us_arr.index.year == y) & us_arr.index.month.isin(m25)]
     pk = s[s.index.month.isin([7, 8])].mean(); ot = s[~s.index.month.isin([7, 8])].mean()
     desc[f"US seasonal {y}"] = dict(peak=pk, other=ot, pct=(pk / ot - 1) * 100)
 
