@@ -14,9 +14,9 @@ Clone it and pass the folder that contains the CSV files to each script.
 |---|---|---|
 | `run_analysis.py` | Tables 3, 4, 6 and 7, Figures 1–6, and the statistics quoted in the text (`results.json`) | `python3 run_analysis.py <csv_dir> <out_dir>` |
 | `descriptives.py` | Table 2 (descriptive statistics for the estimation samples) | `python3 descriptives.py <csv_dir>` |
-| `robustness.py` | Section 5.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
+| `robustness.py` | Section 4.8: alternative sample window, wild cluster bootstrap, leave-one-country-out | `python3 robustness.py <csv_dir>` |
 | `exchange_rate.py` | Table 5 (arrival growth on inflation and the BIS real effective exchange rate) | `python3 exchange_rate.py <csv_dir>` |
-| `stationarity.py` | Section 5.8: augmented Dickey–Fuller tests and the change-in-inflation check | `python3 stationarity.py <csv_dir>` |
+| `stationarity.py` | Section 4.8: augmented Dickey–Fuller tests and the change-in-inflation check | `python3 stationarity.py <csv_dir>` |
 | `panel_extensions.py` | Table 8 Panel A: pooled panels with trips per resident and in first differences (standalone; needs `World_Bank_Population.csv`) | `python3 panel_extensions.py <csv_dir>` |
 | `full_sample_and_cycle.py` | Table 8 Panel B (all 71/30 countries with data) and Table 9 (monthly models with the OECD leading indicator for source markets). Also prints an Argentina-with-G7-cycle variant, not reported in the paper because Brazil is Argentina's main source market. Needs `World_Bank_Population_Full.csv` and `OECD_Composite_Leading_Indicators.csv` | `python3 full_sample_and_cycle.py <csv_dir>` |
 

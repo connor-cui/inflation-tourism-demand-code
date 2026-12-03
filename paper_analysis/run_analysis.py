@@ -105,8 +105,9 @@ us24m = us_arr[(us_arr.index.year == 2024) & us_arr.index.month.isin(m25)].mean(
 us25m = us_arr[us_arr.index.year == 2025].mean()
 desc["US matched months"] = dict(months=list(map(int, m25)), mean2024=us24m, mean2025=us25m,
                                  pct=(us25m / us24m - 1) * 100)
+# Table 3 compares July-August with the other months available in both years (2025 data end in November)
 for y in [2024, 2025]:
-    s = us_arr[us_arr.index.year == y]
+    s = us_arr[(us_arr.index.year == y) & us_arr.index.month.isin(m25)]
     pk = s[s.index.month.isin([7, 8])].mean(); ot = s[~s.index.month.isin([7, 8])].mean()
     desc[f"US seasonal {y}"] = dict(peak=pk, other=ot, pct=(pk / ot - 1) * 100)
 
